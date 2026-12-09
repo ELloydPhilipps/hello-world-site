@@ -1,0 +1,25 @@
+pipeline:
+  id: pipeline_ELloydPhilipps_hello_world_site_build_6005
+  name: pipeline_ELloydPhilipps_hello_world_site_build_6005
+  stages:
+    - name: Validate
+      id: validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Verify Clone
+          id: verify_clone
+          run:
+            shell: bash
+            script: |-
+              echo "Repository cloned successfully"
+              ls -la
+              echo "Repository contents verified"
+  tags:
+    onboarding: "true"
